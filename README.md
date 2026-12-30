@@ -10,8 +10,27 @@ A compact, code-driven GPU ray-tracing renderer for Windows and NVIDIA RTX. Buil
 - Three quality modes: fast, balanced and cinema, with optional denoising and temporal filtering.
 - Instanced meshes, procedural primitives, animated transforms, cameras and lights; PBR textures, normal/displacement maps, transparency and transmission.
 - PNG, PPM, and layered EXR output; optional FFmpeg video encoding.
-- Optional headless Blender import/export and color-managed EXR development. No Blender install, assets, texture libraries or media are bundled.
+- Optional headless Blender import/export and color-managed EXR development. No Blender installation, source assets or texture libraries are bundled.
 - Scene formats `dot.optix.scene/1` and `dot.optix.scene/2`, preserved for existing scenes.
+
+## Real rendering performance
+
+Measured on **NVIDIA GeForce RTX 4060 (8 GB)**, Windows, with the same RayForge 2.0 GPU core. Each original silent clip is 1080 × 1440, 30 fps, 90 frames (3 seconds).
+
+| Scene / quality | Samples | Mean frame time | 90-frame render | Full-resolution video |
+|---|---:|---:|---:|---|
+| Simple / Fast | 8 | **36.1 ms** | 4.95 s | [MP4](https://github.com/gosick233-cloud/RayForge/releases/download/v2.0.0/simple_fast.mp4) |
+| Simple / Balanced | 8 | 85.6 ms | 9.21 s | [MP4](https://github.com/gosick233-cloud/RayForge/releases/download/v2.0.0/simple_balanced.mp4) |
+| Simple / Cinema | 32 | 292.2 ms | 27.80 s | [MP4](https://github.com/gosick233-cloud/RayForge/releases/download/v2.0.0/simple_cinema.mp4) |
+| Complex / Cinema | 32 | 326.8 ms | 31.07 s | [MP4](https://github.com/gosick233-cloud/RayForge/releases/download/v2.0.0/complex_cinema.mp4) |
+
+![Four synchronized quality and performance comparisons](docs/benchmarks/comparison.webp)
+
+[Full-size still comparison](docs/benchmarks/comparison.jpg) · [Original four benchmark clips](https://github.com/gosick233-cloud/RayForge/releases/tag/v2.0.0)
+
+The simple scene contained 11 instances and about 31,200 expanded triangles; the complex scene contained 361 instances and about 1.162 million expanded triangles. The two cinema tests used the same sampling setting, and the complex scene took approximately 12% longer per frame. The scenes use shared static geometry with animated transforms and 2K PBR textures. The render totals include per-run overhead and exclude video encoding (about 2 seconds per clip). The animation previews are reduced-resolution WebP; compare the MP4s and still image for image quality.
+
+These are measured results from this specific test, not a guaranteed speed for every scene. Geometry deformation, texture memory, lighting, transparency, resolution and GPU utilization can change render times considerably. Original scene and texture data are not distributed; only the rendered comparisons are published.
 
 ## Requirements
 
